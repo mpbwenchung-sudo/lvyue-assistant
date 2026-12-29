@@ -595,7 +595,7 @@ function gwCheck() {
 
 // ======================== 二、自動流程（由正式版「履約公文送件.gs」v4.5 產生）========================
 // 和正式版相同，只差資料位置：委外案總資料夾、公文範例資料夾、試算表都用 gwInstall 在公務帳號建立的那一份。
-// 要啟用進度對帳，照下面說明到 Workspace Studio 建流程後執行 installTrigger。
+// 要啟用進度對帳，照 AI部署指引.md 第 4 節到 Workspace Studio 建流程後執行 installTrigger。
 
 /**
  * 履約公文送件程式 v4.5（裝在「公務帳號」的 Apps Script）
@@ -774,7 +774,7 @@ function setup() {
     PROPS.setProperty('pageToken', startToken_());
     Logger.log('✔ 已記下變動清單起點：從現在起新增的檔案才會處理');
   }
-  Logger.log('\n下一步：照設定步驟到 Workspace Studio 建立流程（監看上面的暫存資料夾、寫入上面的判讀結果試算表）。');
+  Logger.log('\n下一步：照 AI部署指引.md 第 4.1 節到 Workspace Studio 建立流程（監看上面的暫存資料夾、寫入上面的判讀結果試算表）。');
 }
 
 /** 檢查設定與目前狀態 */
@@ -1251,7 +1251,7 @@ function templateSetup() {
   } else {
     Logger.log('✔ 國網版試算表已有分頁「' + CONFIG.templateTab + '」');
   }
-  Logger.log('\n下一步：\n  1. 執行 templateInventory 看看會抓到哪些例稿、要用多少 Studio 額度\n  2. 照設定步驟到 Workspace Studio 建立流程「履約例稿解析」（監看上面的例稿暫存資料夾、寫入上面的例稿解析結果試算表）\n  3. 執行 templateScanNow 建立基準');
+  Logger.log('\n下一步：\n  1. 執行 templateInventory 看看會抓到哪些例稿、要用多少 Studio 額度\n  2. 照 AI部署指引.md 第 5.3 節到 Workspace Studio 建立流程「履約例稿解析」（監看上面的例稿暫存資料夾、寫入上面的例稿解析結果試算表）\n  3. 執行 templateScanNow 建立基準');
 }
 
 /** 盤點：只列出會被當成公文例稿的檔案，不寫入、不送 Studio */
@@ -2709,7 +2709,7 @@ function exampleSetup() {
       Logger.log('✔ ' + x[0] + '：「' + f.getName() + '」寫得進去');
     } catch (e) { Logger.log('✕ ' + x[0] + '：寫不進去，請確認個人帳號已把資料夾共用給公務帳號、權限是「編輯者」（' + e.message + '）'); }
   });
-  Logger.log('\n下一步：\n  1. 照設定步驟到 Workspace Studio 建立流程「例稿去個資」（監看上面的暫存資料夾、寫入上面的試算表）\n  2. 執行 procMirrorNow 把採購單位的例稿與書表複製到 01_採購單位');
+  Logger.log('\n下一步：\n  1. 照 AI部署指引.md 第 5.2 節到 Workspace Studio 建立流程「例稿去個資」（監看上面的暫存資料夾、寫入上面的試算表）\n  2. 執行 procMirrorNow 把採購單位的例稿與書表複製到 01_採購單位');
 }
 
 /** 立刻把採購單位的例稿與書表複製到 01_採購單位（不想等 24 小時時用；不用 Studio） */
